@@ -1,0 +1,14 @@
+@Reports.Service_HostAddress = http://localhost:5272
+
+GET {{Reports.Service_HostAddress}}/api/reports/creators?spaceId=2143&pageNumber=1&pageSize=10
+Accept: application/json
+
+###
+
+GET {{Reports.Service_HostAddress}}/api/reports/assignees?spaceId=2143&pageNumber=1&pageSize=10
+Accept: application/json
+
+###
+
+GET {{Reports.Service_HostAddress}}/api/reports/team-report?spaceId=2143&pageNumber=1&pageSize=10
+Accept: application/json

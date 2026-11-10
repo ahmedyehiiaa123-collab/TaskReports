@@ -10,6 +10,6 @@
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\TaskReports.Api\TaskReports.Api.csproj" />
+    <ProjectReference Include="..\..\Reports.Service\Reports.Service.csproj" />
   </ItemGroup>
 </Project>
