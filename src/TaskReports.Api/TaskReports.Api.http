@@ -1,0 +1,14 @@
+@TaskReports.Api_HostAddress = http://localhost:5272
+
+GET {{TaskReports.Api_HostAddress}}/api/reports/creators?spaceId=2143&pageNumber=1&pageSize=10
+Accept: application/json
+
+###
+
+GET {{TaskReports.Api_HostAddress}}/api/reports/assignees?spaceId=2143&pageNumber=1&pageSize=10
+Accept: application/json
+
+###
+
+GET {{TaskReports.Api_HostAddress}}/api/reports/team-report?spaceId=2143&pageNumber=1&pageSize=10
+Accept: application/json
