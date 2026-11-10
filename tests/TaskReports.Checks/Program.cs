@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Text.Json;
 using Microsoft.Data.SqlClient;
 
+var smokeOnly = args.Contains("--smoke", StringComparer.OrdinalIgnoreCase);
 var apiUrl = (Environment.GetEnvironmentVariable("REPORTS_API_URL") ?? "http://127.0.0.1:5289").TrimEnd('/');
 var baseUrl = apiUrl + "/api/reports/";
 var connectionString = Environment.GetEnvironmentVariable("REPORTS_TEST_CONNECTION_STRING")
@@ -32,7 +33,7 @@ var cases = new (string Route, string Proc, string Query)[] {
     ("team-report", "WorkingHoursTotals", "spaceId=2143&search=Seed%20User%2041"),
     ("creators", "Creator", "spaceId=2143&search=%27%20OR%201%3D1--"),
 };
-foreach (var test in cases)
+foreach (var test in smokeOnly ? Array.Empty<(string Route, string Proc, string Query)>() : cases)
 {
     var parts = test.Query.Split('&').Select(x => x.Split('=', 2)).ToDictionary(x => x[0], x => Uri.UnescapeDataString(x[1]), StringComparer.OrdinalIgnoreCase);
     using var response = await http.GetAsync(baseUrl + test.Route + "?" + test.Query);
@@ -157,7 +158,9 @@ using (var response = await http.GetAsync(baseUrl + "missing-report"))
 }
 Console.WriteLine($"PASS {validationCount} validation cases and unified 404/405 responses");
 ResultPatternChecks.Run();
-Console.WriteLine($"Completed {cases.Length} SQL comparison cases.");
+Console.WriteLine(smokeOnly
+    ? "Smoke checks completed; SQL comparison cases were skipped (--smoke)."
+    : $"Completed {cases.Length} SQL comparison cases.");
 
 static void CheckProblem(JsonElement root, int status)
 {
