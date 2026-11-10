@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using TaskReports.Api.Common;
-using TaskReports.Api.Controllers;
+using Reports.Service.Classes.Common;
+using Reports.Service.Controllers;
 
 internal static class ResultPatternChecks
 {
